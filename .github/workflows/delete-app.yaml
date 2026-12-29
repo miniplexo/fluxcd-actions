@@ -58,8 +58,8 @@ jobs:
           APP="${{ inputs.app_name }}"
           ENV="${{ inputs.target_env }}"
 
-          APP_PATH="flux-repo/apps/${ENV}/${APP}"
-          CR_PATH="flux-repo/clusters/k3s/${ENV}/apps/${APP}.yaml"
+          APP_PATH="flux-repo/envs/${ENV}/${APP}"
+          CR_PATH="flux-repo/clusters/k3s/${ENV}/${APP}.yaml"
 
           echo "Deleting app '${APP}' from environment '${ENV}'"
           echo "Removing app manifests at: ${APP_PATH}"
@@ -68,11 +68,11 @@ jobs:
           echo "Removing app Flux Kustomization at: ${CR_PATH}"
           rm -f "${CR_PATH}"
 
-          echo "Remaining app folders under apps/${ENV}:"
-          ls -R "flux-repo/apps/${ENV}" || true
+          echo "Remaining app folders under envs/${ENV}:"
+          ls -R "flux-repo/envs/${ENV}" || true
 
-          echo "Remaining CRs under clusters/k3s/${ENV}/apps:"
-          ls -R "flux-repo/clusters/k3s/${ENV}/apps" || true
+          echo "Remaining CRs under clusters/k3s/${ENV}:"
+          ls -R "flux-repo/clusters/k3s/${ENV}" || true
 
       # ------------------------------------------------------------
       # 3. Commit and push deletion
